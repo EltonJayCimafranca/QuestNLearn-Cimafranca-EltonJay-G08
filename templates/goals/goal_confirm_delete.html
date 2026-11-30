@@ -1,0 +1,39 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="delete-page">
+
+    <div class="delete-card">
+
+        <div class="delete-icon">!</div>
+
+        <h2>Delete Learning Goal</h2>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ goal.title }}</strong>?
+        </p>
+
+        <p class="delete-warning">
+            Deleting this goal will also delete its associated milestones.
+        </p>
+
+        <form method="POST" class="delete-actions">
+            {% csrf_token %}
+
+            <button type="submit" class="delete-confirm-btn">
+                Yes, Delete Goal
+            </button>
+
+            <a href="{% url 'goal_list' %}" class="delete-cancel-btn">
+                Cancel
+            </a>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

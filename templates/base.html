@@ -31,6 +31,9 @@
                 <a href="{% url 'skill_list' %}" class="sidebar-link">
                     <img src="{% static 'images/star.png' %}" alt="My Skills" class="icon"> My Skills
                 </a>
+                <a href="{% url 'goal_list' %}" class="sidebar-link">
+                    <img src="{% static 'images/flag.png' %}" alt="Learning Goals" class="icon"> Learning Goals
+                </a>
             {% else %}
                 <a href="{% url 'admin_dashboard' %}" class="sidebar-link">
                     <img src="{% static 'images/dashboard.png' %}" alt="Dashboard" class="icon"> Dashboard
