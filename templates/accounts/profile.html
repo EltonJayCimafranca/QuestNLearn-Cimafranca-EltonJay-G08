@@ -1,18 +1,69 @@
+
 {% extends 'base.html' %}
 
 {% block content %}
 
-<h2>My Profile</h2>
+<div class="page-heading">
+    <div>
+        <h2>My Profile</h2>
+        <p>Manage your personal information and account details.</p>
+    </div>
+</div>
 
-<p>Username: {{ user.username }}</p>
-<p>Role: {{ user.get_role_display }}</p>
+<div class="profile-card">
 
-<form method="POST">
-    {% csrf_token %}
+    <div class="profile-header">
+        <div class="profile-avatar">
+            {{ user.username|first|upper }}
+        </div>
 
-    {{ form.as_p }}
+        <div>
+            <h3>{{ user.get_full_name|default:user.username }}</h3>
+            <p>{{ user.get_role_display }}</p>
+        </div>
+    </div>
 
-    <button type="submit">Update Profile</button>
-</form>
+    <div class="profile-details">
+        <div class="profile-detail">
+            <span>Username</span>
+            <strong>{{ user.username }}</strong>
+        </div>
+
+        <div class="profile-detail">
+            <span>Email Address</span>
+            <strong>{{ user.email|default:"Not provided" }}</strong>
+        </div>
+
+        <div class="profile-detail">
+            <span>First Name</span>
+            <strong>{{ user.first_name|default:"Not provided" }}</strong>
+        </div>
+
+        <div class="profile-detail">
+            <span>Last Name</span>
+            <strong>{{ user.last_name|default:"Not provided" }}</strong>
+        </div>
+
+        <div class="profile-detail">
+            <span>Account Role</span>
+            <strong>{{ user.get_role_display }}</strong>
+        </div>
+    </div>
+
+    <div class="profile-edit">
+        <h3>Edit Profile Information</h3>
+
+        <form method="POST" class="profile-form">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="primary-button">
+                Save Changes
+            </button>
+        </form>
+    </div>
+
+</div>
 
 {% endblock %}

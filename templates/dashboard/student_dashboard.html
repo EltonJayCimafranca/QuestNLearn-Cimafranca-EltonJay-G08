@@ -1,18 +1,43 @@
+
 {% extends 'base.html' %}
 
 {% block content %}
 
-<h2>Student Dashboard</h2>
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">STUDENT DASHBOARD</span>
+        <h1>Your Learning Journey</h1>
+        <p>Keep learning, growing, and achieving your goals.</p>
+    </div>
+</div>
 
-<p>Welcome, {{ user.first_name }}!</p>
+<div class="welcome-card">
+    <div>
+        <h2>Hello, {{ user.first_name|default:user.username }}!</h2>
+        <p>Every skill you learn brings you one step closer to your goals.</p>
+    </div>
+    <div class="welcome-icon">✦</div>
+</div>
 
-<h3>Your Learning Journey</h3>
+<div class="section-heading">
+    <h2>Quick Access</h2>
+    <p>Manage your learning activities.</p>
+</div>
 
-<ul>
-    <li>My Skills</li>
-    <li>Learning Goals</li>
-    <li>Milestones</li>
-    <li>Achievements</li>
-</ul>
+<div class="dashboard-grid">
+
+    <a href="{% url 'skill_list' %}" class="dashboard-card">
+        <div class="card-icon green-icon">✦</div>
+        <h3>My Skills</h3>
+        <p>Organize and manage the skills you want to develop.</p>
+        <span>View Skills →</span>
+    </a>
+    <a href="{% url 'goal_list' %}" class="dashboard-card">
+        <div class="card-icon orange-icon">◎</div>
+        <h3>Learning Goals</h3>
+        <p>Set goals, create milestones, and track your progress.</p>
+        <span>View Goals →</span>
+    </a>
+</div>
 
 {% endblock %}

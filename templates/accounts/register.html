@@ -1,20 +1,30 @@
+
 {% extends 'base.html' %}
 
 {% block content %}
 
-<h2>Create Your Account</h2>
+<div class="auth-card">
+    <div class="auth-card-header">
+        <span class="auth-icon">✦</span>
+        <h2>Create Your Account</h2>
+        <p>Start building your skills one step at a time.</p>
+    </div>
 
-<form method="POST">
-    {% csrf_token %}
+    <form method="POST" class="auth-form">
+        {% csrf_token %}
 
-    {{ form.as_p }}
+        {{ form.as_p }}
 
-    <button type="submit">Register</button>
-</form>
+        <button type="submit" class="primary-button">
+            Create Account
+        </button>
+    </form>
 
-<p>
-    Already have an account?
-    <a href="{% url 'login' %}">Login here</a>
-</p>
+    <div class="auth-footer">
+        <p>Already have an account?
+            <a href="{% url 'login' %}">Login here</a>
+        </p>
+    </div>
+</div>
 
 {% endblock %}

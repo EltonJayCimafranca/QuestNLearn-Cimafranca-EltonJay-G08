@@ -1,0 +1,39 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="delete-page">
+
+    <div class="delete-card">
+
+        <div class="delete-icon">!</div>
+
+        <h2>Delete Skill</h2>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ skill.name }}</strong>?
+        </p>
+
+        <p class="delete-warning">
+            This action cannot be undone.
+        </p>
+
+        <form method="POST" class="delete-actions">
+            {% csrf_token %}
+
+            <button type="submit" class="delete-confirm-btn">
+                Yes, Delete Skill
+            </button>
+
+            <a href="{% url 'skill_list' %}" class="delete-cancel-btn">
+                Cancel
+            </a>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

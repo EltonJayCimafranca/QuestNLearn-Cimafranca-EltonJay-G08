@@ -1,44 +1,149 @@
+
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    {% load static %}
-
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <title>QuestNLearn</title>
 </head>
 <body>
 
-    <header>
+{% if user.is_authenticated %}
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h2>QuestNLearn</h2>
+            <p>Learn Something. Build Your Skills.</p>
+        </div>
+
+        <div class="sidebar-menu">
+            <p class="menu-label">MAIN MENU</p>
+
+            {% if user.role == 'student' and not user.is_superuser %}
+                <a href="{% url 'student_dashboard' %}" class="sidebar-link">
+                    <img src="{% static 'images/dashboard.png' %}" alt="Dashboard" class="icon"> Dashboard
+                </a>
+
+                <a href="{% url 'skill_list' %}" class="sidebar-link">
+                    <img src="{% static 'images/star.png' %}" alt="My Skills" class="icon"> My Skills
+                </a>
+                <a href="{% url 'goal_list' %}" class="sidebar-link">
+                    <img src="{% static 'images/flag.png' %}" alt="Learning Goals" class="icon"> Learning Goals
+                </a>
+            {% else %}
+                <a href="{% url 'admin_dashboard' %}" class="sidebar-link">
+                    <img src="{% static 'images/dashboard.png' %}" alt="Dashboard" class="icon"> Dashboard
+                </a>
+
+                <a href="/admin/" class="sidebar-link">
+                    <img src="{% static 'images/settings.png' %}" alt="System Management" class="icon"> System Management
+                </a>
+
+            {% endif %}
+
+            <p class="menu-label">ACCOUNT</p>
+
+            <a href="{% url 'profile' %}" class="sidebar-link">
+                <img src="{% static 'images/user.png' %}" alt="My Profile" class="icon"> My Profile
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="user-info">
+                <div class="user-avatar">
+                    {{ user.username|first|upper }}
+                </div>
+
+                <div>
+                    <strong>{{ user.username }}</strong>
+                    <small>
+                        {% if user.is_superuser %}
+                            Administrator
+                        {% else %}
+                            {{ user.role|title }}
+                        {% endif %}
+                    </small>
+                </div>
+            </div>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="sidebar-logout">
+                    <img src="{% static 'images/exit.png' %}" alt="Logout" class="icon"> Logout
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+            <div>
+                <h3>Welcome, {{ user.first_name|default:user.username }}!</h3>
+                <p>Your personal learning space</p>
+            </div>
+
+            <a href="{% url 'profile' %}" class="profile-shortcut">
+                My Profile
+            </a>
+        </header>
+
+        {% if messages %}
+            <div class="message-container">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <main class="page-content">
+
+{% else %}
+
+<div class="auth-layout">
+
+    <div class="auth-brand">
         <h1>QuestNLearn</h1>
         <p>Learn Something. Build Your Skills.</p>
-
-        {% if user.is_authenticated %}
-            <nav>
-                <a href="{% url 'profile' %}">My Profile</a>
-
-                <form method="POST" action="{% url 'logout' %}">
-                    {% csrf_token %}
-                    <button type="submit">Logout</button>
-                </form>
-            </nav>
-        {% endif %}
-    </header>
+    </div>
 
     {% if messages %}
-        {% for message in messages %}
-            <div class="message {{ message.tags }}">
-                {{ message }}
-            </div>
-        {% endfor %}
+        <div class="message-container">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
     {% endif %}
 
-    <main>
-        {% block content %}
-        {% endblock %}
+    <main class="auth-content">
+
+{% endif %}
+
+        {% block content %}{% endblock %}
+
+{% if user.is_authenticated %}
+
+        </main>
+
+        <footer class="app-footer">
+            QuestNLearn © 2026
+        </footer>
+    </div>
+</div>
+
+{% else %}
+
     </main>
+</div>
+
+{% endif %}
 
 </body>
 </html>

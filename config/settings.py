@@ -44,8 +44,9 @@ INSTALLED_APPS = [
 
     'accounts',
     'dashboard',
+    'skills',
+    'goals',
 ]
-
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',

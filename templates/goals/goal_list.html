@@ -1,0 +1,100 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="page-heading heading-with-action">
+    <div>
+        <span class="eyebrow">GOAL MANAGEMENT</span>
+        <h1>Learning Goals</h1>
+        <p>Turn your learning ambitions into achievable milestones.</p>
+    </div>
+
+    <a href="{% url 'goal_create' %}" class="primary-btn">
+        + Add New Goal
+    </a>
+</div>
+
+<div class="goals-list">
+
+    {% for goal in goals %}
+
+        <div class="goal-card">
+
+            <div class="goal-header">
+                <div>
+                    <span class="category-tag">{{ goal.skill.name }}</span>
+                    <h2>{{ goal.title }}</h2>
+                </div>
+
+                <span class="status-tag">{{ goal.status }}</span>
+            </div>
+
+            <p class="goal-description">
+                {{ goal.description|default:"No description provided." }}
+            </p>
+
+            <div class="goal-details">
+                <span>Target date: {{ goal.target_date|default:"Not set" }}</span>
+                <span>{{ goal.progress }}% completed</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" style="width: {{ goal.progress }}%;"></div>
+            </div>
+
+            <div class="goal-actions">
+                <a href="{% url 'goal_update' goal.pk %}">Edit Goal</a>
+                <a href="{% url 'goal_delete' goal.pk %}" class="delete-link">Delete Goal</a>
+                <a href="{% url 'milestone_create' goal.pk %}" class="milestone-btn">+ Add Milestone</a>
+            </div>
+
+            <div class="milestone-section">
+                <h3>Milestones</h3>
+
+                {% for milestone in goal.milestones.all %}
+
+                    <div class="milestone-row">
+
+                        <form method="POST" action="{% url 'milestone_toggle' milestone.pk %}">
+                            {% csrf_token %}
+                            <button type="submit" class="milestone-toggle">
+                                {% if milestone.is_completed %}
+                                    <span class="completed-check">✓</span>
+                                {% else %}
+                                    <span class="pending-check">○</span>
+                                {% endif %}
+                                {{ milestone.title }}
+                            </button>
+                        </form>
+
+                        <form method="POST" action="{% url 'milestone_delete' milestone.pk %}">
+                            {% csrf_token %}
+                            <button type="submit" class="text-delete">Delete</button>
+                        </form>
+
+                    </div>
+
+                {% empty %}
+
+                    <p class="empty-milestone">No milestones added yet.</p>
+
+                {% endfor %}
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-state">
+            <div>◎</div>
+            <h3>No learning goals yet</h3>
+            <p>Create your first goal and start tracking your progress.</p>
+            <a href="{% url 'goal_create' %}" class="primary-btn">Create Learning Goal</a>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
