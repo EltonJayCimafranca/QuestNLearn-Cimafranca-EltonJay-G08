@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h1 class="page-title">Add Milestone</h1>
+    <p class="form-help-text">Goal: {{ goal.title }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="save-form">Save Milestone</button>
+        <a href="{% url 'goal_list' %}" class="cancel-link">Cancel</a>
+    </form>
+</div>
+{% endblock %}
