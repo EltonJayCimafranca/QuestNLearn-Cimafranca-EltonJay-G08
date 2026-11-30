@@ -1,20 +1,30 @@
+
 {% extends 'base.html' %}
 
 {% block content %}
 
-<h2>Welcome Back!</h2>
+<div class="auth-card">
+    <div class="auth-card-header">
+        <span class="auth-icon">✦</span>
+        <h2>Welcome Back!</h2>
+        <p>Continue your learning journey with QuestNLearn.</p>
+    </div>
 
-<form method="POST">
-    {% csrf_token %}
+    <form method="POST" class="auth-form">
+        {% csrf_token %}
 
-    {{ form.as_p }}
+        {{ form.as_p }}
 
-    <button type="submit">Login</button>
-</form>
+        <button type="submit" class="primary-button">
+            Login to Your Account
+        </button>
+    </form>
 
-<p>
-    Don't have an account?
-    <a href="{% url 'register' %}">Register here</a>
-</p>
+    <div class="auth-footer">
+        <p>Don't have an account?
+            <a href="{% url 'register' %}">Create one here</a>
+        </p>
+    </div>
+</div>
 
 {% endblock %}
