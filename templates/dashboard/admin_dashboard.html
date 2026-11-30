@@ -1,19 +1,38 @@
+
 {% extends 'base.html' %}
 
 {% block content %}
 
-<h2>Admin Dashboard</h2>
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">ADMINISTRATION</span>
+        <h1>Admin Dashboard</h1>
+        <p>Manage and monitor the QuestNLearn platform.</p>
+    </div>
+</div>
 
-<p>Welcome, {{ user.username }}!</p>
+<div class="welcome-card">
+    <div>
+        <h2>Welcome, {{ user.username }}!</h2>
+        <p>Here's your system management workspace.</p>
+    </div>
+    <div class="welcome-icon">⚙</div>
+</div>
 
-<h3>System Management</h3>
+<div class="section-heading">
+    <h2>System Management</h2>
+    <p>Access the administrative tools.</p>
+</div>
 
-<ul>
-    <li>Manage Users</li>
-    <li>Manage Skill Categories</li>
-    <li>Monitor Registered Students</li>
-</ul>
+<div class="dashboard-grid">
 
-<a href="/admin/">Open Django Admin Panel</a>
+    <a href="/admin/" class="dashboard-card">
+        <div class="card-icon green-icon">⚙</div>
+        <h3>Django Admin Panel</h3>
+        <p>Manage users, skill categories, and system records.</p>
+        <span>Open Admin Panel →</span>
+    </a>
+
+</div>
 
 {% endblock %}

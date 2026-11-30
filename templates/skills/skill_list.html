@@ -1,0 +1,74 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="page-heading heading-with-action">
+    <div>
+        <span class="eyebrow">SKILL MANAGEMENT</span>
+        <h1>My Skills</h1>
+        <p>Keep track of the skills you want to learn.</p>
+    </div>
+
+    {% if user.role == 'student' %}
+        <a href="{% url 'skill_create' %}" class="primary-btn">
+            + Add New Skill
+        </a>
+    {% endif %}
+</div>
+
+{% if user.role == 'admin' or user.is_superuser %}
+    <div class="info-banner">
+        Admin View: Showing skills from all students.
+    </div>
+{% endif %}
+
+<div class="skills-grid">
+
+    {% for skill in skills %}
+
+        <div class="skill-card">
+            <div class="skill-card-top">
+                <span class="category-tag">
+                    {{ skill.category|default:"Uncategorized" }}
+                </span>
+                <span class="skill-symbol">✦</span>
+            </div>
+
+            <h3>{{ skill.name }}</h3>
+
+            <p>{{ skill.description|default:"No description provided." }}</p>
+
+            {% if user.role == 'admin' or user.is_superuser %}
+                <small class="owner-label">
+                    Owner: {{ skill.user.username }}
+                </small>
+            {% endif %}
+
+            {% if user.role == 'student' %}
+                <div class="card-actions">
+                    <a href="{% url 'skill_update' skill.pk %}">Edit</a>
+                    <a href="{% url 'skill_delete' skill.pk %}" class="delete-link">Delete</a>
+                </div>
+            {% endif %}
+        </div>
+
+    {% empty %}
+
+        <div class="empty-state">
+            <div>✦</div>
+            <h3>No skills yet</h3>
+            <p>Start building your learning journey by adding your first skill.</p>
+
+            {% if user.role == 'student' %}
+                <a href="{% url 'skill_create' %}" class="primary-btn">
+                    Add Your First Skill
+                </a>
+            {% endif %}
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
