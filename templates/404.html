@@ -1,15 +1,35 @@
-{% extends 'base.html' %}
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 - Page Not Found | QuestNLearn</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+  <body>
+    <div class="auth-layout">
+      <div class="auth-brand">
+        <h1>QuestNLearn</h1>
+        <p>Learn Something. Build Your Skills.</p>
+      </div>
 
-{% block content %}
-<div class="dashboard-header">
-    <h1>404 - Page Not Found</h1>
-    <p>Oops! The page you're looking for doesn't exist.</p>
-</div>
+      <main class="auth-content" style="text-align: center">
+        <div
+          class="dashboard-card"
+          style="max-width: 550px; margin: 40px auto; padding: 40px"
+        >
+          <h1 style="font-size: 80px; margin: 0">404</h1>
+          <h2>Page Not Found</h2>
 
-<div class="dashboard-card">
-    <h2>We couldn't find that page.</h2>
-    <p>The link may be incorrect or the page may have been moved.</p>
+          <p style="margin: 20px 0">
+            Oops! The page you're looking for doesn't exist or may have been
+            moved.
+          </p>
 
-    <a href="/" class="btn-primary">Return to Home</a>
-</div>
-{% endblock %}
+          <a href="/" class="btn-primary">Return to Home</a>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
