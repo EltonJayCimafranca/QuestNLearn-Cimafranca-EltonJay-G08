@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required, user_passes_test
+from django.views.decorators.http import require_POST
 from django.contrib import messages
 
 from .models import LearningGoal, Milestone
@@ -122,24 +123,24 @@ def milestone_create(request, goal_id):
 
 @login_required
 @user_passes_test(is_student, login_url='login')
+@require_POST
 def milestone_toggle(request, pk):
-    if request.method == 'POST':
-        milestone = get_object_or_404(
-            Milestone,
-            pk=pk,
-            goal__user=request.user
-        )
+    milestone = get_object_or_404(
+        Milestone,
+        pk=pk,
+        goal__user=request.user
+    )
 
-        milestone.is_completed = not milestone.is_completed
-        milestone.save()
+    milestone.is_completed = not milestone.is_completed
+    milestone.save(update_fields=['is_completed'])
 
-        messages.success(request, 'Milestone status updated!')
-
+    messages.success(request, 'Milestone status updated!')
     return redirect('goal_list')
 
 
 @login_required
 @user_passes_test(is_student, login_url='login')
+@require_POST
 def milestone_delete(request, pk):
     milestone = get_object_or_404(
         Milestone,
@@ -147,8 +148,7 @@ def milestone_delete(request, pk):
         goal__user=request.user
     )
 
-    if request.method == 'POST':
-        milestone.delete()
-        messages.success(request, 'Milestone deleted!')
+    milestone.delete()
 
+    messages.success(request, 'Milestone deleted!')
     return redirect('goal_list')

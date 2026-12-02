@@ -3,9 +3,9 @@
 
 ## Project Overview
 
-QuestNLearn is a web-based learning management and tracking system designed for students who want to develop new skills and organize their personal learning goals.
+QuestNLearn is a web-based learning and skill-tracking system designed for students who want to develop new skills and organize their personal learning goals.
 
-The system allows students to manage their skills, create learning goals, set milestones, and monitor their progress in one place. It helps students stay organized and maintain focus on their learning journey.
+The system allows students to manage their skills, create learning goals, set milestones, and monitor their progress in one place.
 
 ## Core Feature
 
@@ -63,6 +63,7 @@ QuestNLearn/
 ├── skills/
 ├── static/
 ├── templates/
+├── docs/
 ├── .gitignore
 ├── manage.py
 ├── requirements.txt
@@ -100,10 +101,13 @@ pip install -r requirements.txt
 
 Create a `.env` file in the root directory of the project.
 
-Add your Supabase PostgreSQL database credentials and Django secret key:
+Add your environment variables:
 
 ```env
 SECRET_KEY=your_django_secret_key
+DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1
+
 DB_NAME=your_database_name
 DB_USER=your_database_user
 DB_PASSWORD=your_database_password
@@ -111,7 +115,7 @@ DB_HOST=your_database_host
 DB_PORT=5432
 ```
 
-Replace the sample values with your actual credentials.
+Replace the sample values with your own credentials.
 
 **Important:** Keep your `.env` file private. Never commit it to GitHub.
 
@@ -139,17 +143,32 @@ Open the application in your browser:
 
 http://127.0.0.1:8000/
 
+## Running Automated Tests
+
+QuestNLearn includes automated Django tests for its learning goal and milestone tracking feature.
+
+Run the test suite using:
+
+```bash
+py manage.py test
+```
+
+To run only the goals application tests:
+
+```bash
+py manage.py test goals
+```
+
+The tests cover:
+
+- Login requirements
+- Access to personal learning goals
+- Protection against accessing another user's records
+- Learning goal creation and validation
+- Milestone creation
+- Milestone completion
+- POST-only milestone actions
+
 ## Database Configuration
 
-QuestNLearn uses PostgreSQL hosted through Supabase.
-
-Django ORM models and migrations are used to manage database tables and relationships. Database credentials are loaded from environment variables in the `.env` file.
-
-## Project Information
-
-- **Project Name:** QuestNLearn
-- **Project Tagline:** Learn Something. Build Your Skills.
-- **Course:** Bachelor of Science in Information Technology
-- **Section:** G08
-- **Developer:** Elton Jay Cimafranca
-- **Repository:** [QuestNLearn on GitHub](https://github.com/EltonJayCimafranca/QuestNLearn-Cimafranca-EltonJay-G08)
+QuestNLearn uses Postgre

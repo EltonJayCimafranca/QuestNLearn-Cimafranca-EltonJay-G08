@@ -21,8 +21,19 @@ class LearningGoalForm(forms.ModelForm):
 
     def __init__(self, *args, user=None, **kwargs):
         super().__init__(*args, **kwargs)
+        self.user = user
+
         if user:
             self.fields['skill'].queryset = user.skills.all()
+
+    def clean_skill(self):
+        skill = self.cleaned_data['skill']
+
+        if self.user and skill.user_id != self.user.pk:
+            raise forms.ValidationError(
+                'You can only select your own skills.'
+            )
+        return skill
 
 
 class MilestoneForm(forms.ModelForm):
