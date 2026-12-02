@@ -27,3 +27,6 @@ urlpatterns = [
     path('skills/', include('skills.urls')),
     path('goals/', include('goals.urls')),
 ]
+
+handler404 = 'config.views.custom_404'
+handler500 = 'config.views.custom_500'
