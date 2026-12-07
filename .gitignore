@@ -19,3 +19,5 @@ db.sqlite3
 # IDE
 .vscode/
 .idea/
+# Collected static files
+/staticfiles/
